@@ -134,6 +134,9 @@
     <ClCompile Include="Settings\HddCreateQt.cpp">
       <Filter>Settings</Filter>
     </ClCompile>
+    <ClCompile Include="Settings\Python2SettingsWidget.cpp">
+      <Filter>Settings</Filter>
+    </ClCompile>
     <ClCompile Include="AutoUpdaterDialog.cpp" />
     <ClCompile Include="Tools\InputRecording\NewInputRecordingDlg.cpp">
       <Filter>Tools\Input Recording</Filter>
@@ -295,6 +298,9 @@
     <ClInclude Include="QtUtils.h" />
     <ClInclude Include="SettingWidgetBinder.h" />
     <ClInclude Include="Settings\HddCreateQt.h">
+      <Filter>Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="Settings\Python2SettingsWidget.ui">
       <Filter>Settings</Filter>
     </ClInclude>
     <ClInclude Include="Settings\ControllerSettingWidgetBinder.h">
@@ -622,6 +628,9 @@
     <QtUi Include="Settings\ControllerBindingWidget_Popn.ui">
       <Filter>Settings</Filter>
     </QtUi>
+    <QtUi Include="Settings\ControllerBindingWidget_Python2.ui">
+      <Filter>Settings</Filter>
+    </QtUi>
     <QtUi Include="Settings\ControllerGlobalSettingsWidget.ui">
       <Filter>Settings</Filter>
     </QtUi>
@@ -662,6 +671,9 @@
       <Filter>Settings</Filter>
     </QtUi>
     <QtUi Include="Settings\DEV9SettingsWidget.ui">
+      <Filter>Settings</Filter>
+    </QtUi>
+    <QtUi Include="Settings\Python2SettingsWidget.ui">
       <Filter>Settings</Filter>
     </QtUi>
     <QtUi Include="Settings\EmulationSettingsWidget.ui">

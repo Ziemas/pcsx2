@@ -31,6 +31,7 @@ ZSTD=1.5.7
 LZ4=1.10.0
 LIBPNG=1.6.58
 LIBJPEGTURBO=3.2.0
+LIBUSB=1.0.26
 LIBWEBP=1.6.0
 FFMPEG=9.0.1
 MOLTENVK=1.4.1
@@ -89,6 +90,7 @@ f924178e75e3293082481b25ed64d5e48a795b479dac3bd3c83d23070855df42  shaderc-$SHADE
 971848a1cc639ce8dc244e778b17efe0f690e32ac398a75e31d1c67ad06d3e0a  shaderc-glslang-$SHADERC_GLSLANG.tar.gz
 a6cb1b300bb8171795e116457e858e555334749f9cacaed8068ae0ef8681110c  shaderc-spirv-headers-$SHADERC_SPIRVHEADERS.tar.gz
 e156be0bd81c8812f1bff8e520422bfa9df61b3045587b9eb483185f1074a7b2  shaderc-spirv-tools-$SHADERC_SPIRVTOOLS.tar.gz
+12ce7a61fc9854d1d2a1ffe095f7b5fac19ddba095c259e6067a46500381b5a5  libusb-$LIBUSB.tar.bz2
 EOF
 
 if ! shasum -sa 256 --check SHASUMS 2> /dev/null; then
@@ -118,6 +120,7 @@ if ! shasum -sa 256 --check SHASUMS 2> /dev/null; then
 		-O "https://github.com/sammycage/plutovg/archive/v$PLUTOVG/plutovg-$PLUTOVG.tar.gz" \
 		-O "https://github.com/sammycage/plutosvg/archive/v$PLUTOSVG/plutosvg-$PLUTOSVG.tar.gz" \
 		-O "https://github.com/biojppm/rapidyaml/releases/download/v$RAPIDYAML/rapidyaml-$RAPIDYAML-src.tgz"
+		-O "https://github.com/libusb/libusb/releases/download/v$LIBUSB/libusb-$LIBUSB.tar.bz2"
 fi
 
 shasum -a 256 --check --strict SHASUMS
@@ -384,6 +387,14 @@ cd "rapidyaml-$RAPIDYAML-src"
 cmake "${CMAKE_COMMON[@]}" -DBUILD_SHARED_LIBS=ON -B build
 make -C build "-j$NPROCS"
 make -C build install
+cd ..
+
+echo "Installing libusb..."
+tar xf "libusb-$LIBUSB.tar.bz2"
+cd "libusb-$LIBUSB"
+./configure --prefix "$INSTALLDIR" --enable-mac-universal=no
+make "-j$NPROCS"
+make install
 cd ..
 
 echo "Cleaning up..."
