@@ -75,6 +75,8 @@ namespace Patch
 		static void gsaspectratio(PatchGroup* group, const std::string_view cmd, const std::string_view param);
 		static void gsinterlacemode(PatchGroup* group, const std::string_view cmd, const std::string_view param);
 		static void dpatch(PatchGroup* group, const std::string_view cmd, const std::string_view param);
+		static void patchExtended(PatchGroup* group, const std::string_view cmd, const std::string_view param);
+		static void patchHelper(PatchGroup* group, const std::string_view cmd, const std::string_view param, bool isExtended);
 	} // namespace PatchFunc
 
 	static void TrimPatchLine(std::string& buffer);
@@ -83,6 +85,8 @@ namespace Patch
 	static void LoadPatchLine(PatchGroup* group, const std::string_view line);
 	static u32 LoadPatchesFromString(std::vector<PatchGroup>* patch_list, const std::string& patch_file);
 	static bool OpenPatchesZip();
+	static void LoadPatchFromMemory(PatchGroup* group, PatchCommand patch);
+	static u32 LoadPatchesFromFile(PatchList* patch_list, std::string filename);
 	static std::string GetPnachTemplate(
 		const std::string_view serial, u32 crc, bool include_serial, bool add_wildcard, bool all_crcs);
 	static std::vector<std::string> FindPatchFilesOnDisk(
@@ -146,6 +150,7 @@ namespace Patch
 		{0, "gsaspectratio", &Patch::PatchFunc::gsaspectratio},
 		{0, "gsinterlacemode", &Patch::PatchFunc::gsinterlacemode},
 		{0, "dpatch", &Patch::PatchFunc::dpatch},
+		{0, "patchExtended", &Patch::PatchFunc::patchExtended},
 		{0, nullptr, nullptr},
 	};
 } // namespace Patch
@@ -315,6 +320,16 @@ bool Patch::OpenPatchesZip()
 
 	std::atexit([]() { zip_close(s_patches_zip); });
 	return true;
+}
+
+u32 Patch::LoadPatchesFromFile(PatchList* patch_list, std::string filename)
+{
+	const std::optional<std::string> pnach_data(FileSystem::ReadFileToString(filename.c_str()));
+	if (!pnach_data.has_value())
+		return 0;
+
+	Console.WriteLn(Color_Green, "Loading patch '%s' from file.", filename.c_str());
+	return LoadPatchesFromString(patch_list, pnach_data.value());
 }
 
 std::string Patch::GetPnachTemplate(const std::string_view serial, u32 crc, bool include_serial, bool add_wildcard, bool all_crcs)
@@ -884,14 +899,14 @@ void Patch::UnloadPatches()
 }
 
 // PatchFunc Functions.
-void Patch::PatchFunc::patch(PatchGroup* group, const std::string_view cmd, const std::string_view param)
+void Patch::PatchFunc::patchHelper(PatchGroup* group, const std::string_view cmd, const std::string_view param, bool isExtended)
 {
 #define PATCH_ERROR(fstring, ...) \
 	Console.Error(fmt::format("(Patch) Error Parsing: {}={}: " fstring, cmd, param, __VA_ARGS__))
 
 	// [0]=PlaceToPatch,[1]=CpuType,[2]=MemAddr,[3]=OperandSize,[4]=WriteValue
 	const std::vector<std::string_view> pieces(StringUtil::SplitString(param, ',', false));
-	if (pieces.size() != 5)
+	if (pieces.size() < 5)
 	{
 		PATCH_ERROR("Expected 5 data parameters; only found {}", pieces.size());
 		return;
@@ -947,8 +962,18 @@ void Patch::PatchFunc::patch(PatchGroup* group, const std::string_view cmd, cons
 		data_ptr = std::make_unique_for_overwrite<u8[]>(bytes->size());
 		std::memcpy(data_ptr.get(), bytes->data(), bytes->size());
 	}
-
+	
 	PatchCommand iPatch;
+	if (isExtended && pieces.size() == 6)
+	{
+		iPatch.hasOldData = true;
+		iPatch.oldData = StringUtil::FromChars<u64>(pieces[5], 16).value_or(0);
+	}
+	else
+	{
+		iPatch.hasOldData = false;
+	}
+
 	iPatch.placetopatch = placetopatch.value();
 	iPatch.cpu = cpu.value();
 	iPatch.addr = addr.value();
@@ -958,6 +983,14 @@ void Patch::PatchFunc::patch(PatchGroup* group, const std::string_view cmd, cons
 	group->patches.push_back(std::move(iPatch));
 
 #undef PATCH_ERROR
+}
+
+void Patch::PatchFunc::patch(PatchGroup* group, const std::string_view cmd, const std::string_view param) { patchHelper(group, cmd, param, false); }
+void Patch::PatchFunc::patchExtended(PatchGroup* group, const std::string_view cmd, const std::string_view param) { patchHelper(group, cmd, param, true); }
+
+void Patch::LoadPatchFromMemory(PatchGroup* group, PatchCommand patch)
+{
+	group->patches.push_back(std::move(patch));
 }
 
 void Patch::PatchFunc::gsaspectratio(PatchGroup* group, const std::string_view cmd, const std::string_view param)
