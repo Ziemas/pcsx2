@@ -40,7 +40,7 @@ u32 PSXCLK = 36864000;
 
 static constexpr s32 GMT9_OFFSET_SECONDS = 9 * 60 * 60; // 32400
 
-std::string ilinkIdPath;
+std::string ilinkIdPath = "C:\\Users\\royfe\\Desktop\\python2\\ddrsn2\\ps2_nvram";
 
 static constexpr u8 monthmap[13] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
 
