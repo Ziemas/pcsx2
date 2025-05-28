@@ -27,6 +27,9 @@ if (WIN32)
 	find_package(DirectX-Headers 1.620.1 REQUIRED)
 endif()
 
+# For P2IO fork
+find_package(LibUSB 1.0.26 REQUIRED)
+
 if(USE_VULKAN)
 	find_package(Shaderc REQUIRED)
 endif()
@@ -144,6 +147,3 @@ if(MSVC)
 	# Don't warn about "deprecated" POSIX functions.
 	add_definitions("-D_CRT_NONSTDC_NO_WARNINGS" "-D_CRT_SECURE_NO_WARNINGS" "-DCRT_SECURE_NO_DEPRECATE")
 endif()
-
-# For P2IO fork
-include(FindLibUSB)

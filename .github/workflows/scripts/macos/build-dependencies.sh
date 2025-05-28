@@ -390,9 +390,9 @@ make -C build install
 cd ..
 
 echo "Installing libusb..."
-tar xf "libusb-$LIBUSB.tar.bz2"
+tar xjf "libusb-$LIBUSB.tar.bz2"
 cd "libusb-$LIBUSB"
-./configure --prefix "$INSTALLDIR" --enable-mac-universal=no
+./configure --prefix "$INSTALLDIR" --enable_shared 
 make "-j$NPROCS"
 make install
 cd ..

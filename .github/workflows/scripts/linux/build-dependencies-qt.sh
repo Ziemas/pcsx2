@@ -351,7 +351,7 @@ cd ..
 echo "Installing libusb..."
 tar xf "libusb-$LIBUSB.tar.bz2"
 cd "libusb-$LIBUSB"
-./configure --prefix "$INSTALLDIR"
+./configure --prefix "$INSTALLDIR" --enable_shared
 make "-j$NPROCS"
 make install
 cd ..
