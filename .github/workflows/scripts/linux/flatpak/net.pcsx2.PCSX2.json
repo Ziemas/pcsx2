@@ -36,6 +36,7 @@
     "modules/26-libpng.json",
     "modules/27-qtapng.json",
     "modules/28-rapidyaml.json",
+    "modules/30-libusb.json",
     {
       "name": "pcsx2",
       "buildsystem": "cmake-ninja",
