@@ -1389,6 +1389,21 @@ VMBootResult VMManager::Initialize(const VMBootParameters& boot_params, Error* e
 		return VMBootResult::StartupFailure;
 	}
 
+	s_is_python2 = boot_params.is_python2.has_value() && boot_params.is_python2.value();
+	if (s_is_python2)
+	{
+		// Set parameters for Python 2
+		s_python2_crc = boot_params.python2_crc.has_value() ? boot_params.python2_crc.value() : 0;
+		s_python2_serial = boot_params.python2_serial.has_value() ? boot_params.python2_serial.value() : "";
+		s_python2_patch_file = boot_params.python2_patch_file.has_value() ? boot_params.python2_patch_file.value() : "";
+	}
+	else
+	{
+		s_python2_crc = 0;
+		s_python2_serial = "";
+		s_python2_patch_file = "";
+	}
+
 	// cancel any game list scanning, we need to use CDVD!
 	// TODO: we can get rid of this once, we make CDVD not use globals...
 	// (or make it thread-local, but that seems silly.)
@@ -1489,9 +1504,6 @@ VMBootResult VMManager::Initialize(const VMBootParameters& boot_params, Error* e
 				PCSX2_DOCUMENTATION_BIOS_URL_SHORTENED);
 			return VMBootResult::StartupFailure;
 		}
-
-		// Must happen after BIOS load, depends on BIOS version.
-		cdvdLoadNVRAM();
 	}
 
 	Error cdvd_error;
@@ -1524,6 +1536,9 @@ VMBootResult VMManager::Initialize(const VMBootParameters& boot_params, Error* e
 
 	// Figure out which game we're running! This also loads game settings.
 	UpdateDiscDetails(true);
+
+	// Must happen after BIOS load, depends on BIOS version, also after game setting load for protected titles
+	cdvdLoadNVRAM();
 
 	ScopedGuard close_memcards(&FileMcd_EmuClose);
 
@@ -1706,21 +1721,6 @@ VMBootResult VMManager::Initialize(const VMBootParameters& boot_params, Error* e
 	PerformanceMetrics::Clear();
 	MTGS::ResetStats();
 
-	s_is_python2 = boot_params.is_python2.has_value() && boot_params.is_python2.value();
-	if (s_is_python2)
-	{
-		// Set parameters for Python 2
-		s_python2_crc = boot_params.python2_crc.has_value() ? boot_params.python2_crc.value() : 0;
-		s_python2_serial = boot_params.python2_serial.has_value() ? boot_params.python2_serial.value() : "";
-		s_python2_patch_file = boot_params.python2_patch_file.has_value() ? boot_params.python2_patch_file.value() : "";
-	}
-	else
-	{
-		s_python2_crc = 0;
-		s_python2_serial = "";
-		s_python2_patch_file = "";
-	}
-	
 	return VMBootResult::StartupSuccess;
 }
 

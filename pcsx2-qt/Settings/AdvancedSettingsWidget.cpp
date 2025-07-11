@@ -74,6 +74,20 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* settings_dialog, 
 		tr("Changes how PCSX2 handles keeping floats in a standard x86 range. "
 		   "The default value handles the vast majority of games; <b>modifying this setting when a game is not having a visible problem can cause instability.</b>"));
 
+	SettingWidgetBinder::BindWidgetToStringSetting(sif, m_ui.mgEncryptedKeyStoreFile, "Security", "MgEncryptedKeyStoreFile", "");
+	connect(m_ui.mgEncryptedKeyStoreBrowse, &QPushButton::clicked, this, &AdvancedSettingsWidget::onBrowseClickedEncryptedKeyStore);
+
+	SettingWidgetBinder::BindWidgetToStringSetting(sif, m_ui.mgKeyStoreKeyFile, "Security", "MgKeyStoreKeyFile", "");
+	connect(m_ui.mgKeyStoreKeyBrowse, &QPushButton::clicked, this, &AdvancedSettingsWidget::onBrowseClickedKeyStoreKeyFile);
+
+	SettingWidgetBinder::BindWidgetToStringSetting(sif, m_ui.mgCardKeyStoreFile, "Security", "MgCardKeyStoreFile", "");
+	connect(m_ui.mgCardKeyStoreBrowse, &QPushButton::clicked, this, &AdvancedSettingsWidget::onBrowseClickedCardKeyStoreFile);
+
+	SettingWidgetBinder::BindWidgetToStringSetting(sif, m_ui.mgChallengeIvFile, "Security", "MgChallengeIvFile", "");
+	connect(m_ui.mgChallengeIvFileBrowse, &QPushButton::clicked, this, &AdvancedSettingsWidget::onBrowseClickedChallengeIvFile);
+
+	SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.mgKeyStoreMode, "Security", "MgKeyStoreMode", &Pcsx2Config::ParseSecurityKeyStoreMode, &Pcsx2Config::GetSecurityKeyStoreModeName, SecurityKeyStoreMode::Retail);
+
 	dialog()->registerWidgetHelp(m_ui.eeRecompiler, tr("Enable Recompiler"), tr("Checked"),
 		tr("Performs just-in-time binary translation of 64-bit MIPS-IV machine code to native code."));
 
@@ -228,6 +242,40 @@ void AdvancedSettingsWidget::onSavestateCompressionTypeChanged()
 	const bool uncompressed = (dialog()->getEffectiveIntValue("EmuCore", "SavestateCompressionType", static_cast<int>(SavestateCompressionMethod::Zstandard)) ==
 							   static_cast<int>(SavestateCompressionMethod::Uncompressed));
 	m_ui.savestateCompressionLevel->setDisabled(uncompressed);
+}
+
+void AdvancedSettingsWidget::onBrowseClickedEncryptedKeyStore()
+{
+	onBrowseClicked(m_ui.mgEncryptedKeyStoreFile);
+}
+
+void AdvancedSettingsWidget::onBrowseClickedChallengeIvFile()
+{
+	onBrowseClicked(m_ui.mgChallengeIvFile);
+}
+
+void AdvancedSettingsWidget::onBrowseClickedCardKeyStoreFile()
+{
+	onBrowseClicked(m_ui.mgCardKeyStoreFile);
+}
+
+void AdvancedSettingsWidget::onBrowseClickedKeyStoreKeyFile()
+{
+	onBrowseClicked(m_ui.mgKeyStoreKeyFile);
+}
+
+void AdvancedSettingsWidget::onBrowseClicked(QLineEdit* pathElement)
+{
+	QString path =
+	QDir::toNativeSeparators(QFileDialog::getOpenFileName(QtUtils::GetRootWidget(this), tr("Browse File"),
+		!pathElement->text().isEmpty() ? pathElement->text() : "", tr("BIN (*.bin)"), nullptr,
+		QFileDialog::DontConfirmOverwrite));
+
+	if (path.isEmpty())
+		return;
+
+	pathElement->setText(path);
+	pathElement->editingFinished();
 }
 
 #include "moc_AdvancedSettingsWidget.cpp"
