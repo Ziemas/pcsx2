@@ -56,6 +56,7 @@ LIBPNG=1.6.58
 LIBJPEGTURBO=3.2.0
 LIBWEBP=1.6.0
 FFMPEG=9.0.1
+LIBUSB=1.0.26
 MOLTENVK=1.4.1
 KDDOCKWIDGETS=2.4.1
 PLUTOVG=1.3.3
@@ -108,6 +109,7 @@ cf38e0e28c7e5605942c4a77755349b0145804a397af37eb1fb4c77cb237f635  ffmpeg-$FFMPEG
 2b0d17a6e016f47b86f9c00e2cb82600041b1ea1f7d2a00c2d46ae542cbfed3c  plutovg-$PLUTOVG.tar.gz
 49d5cfe772d3aa10cd4879f2f6e189f5083c08e4c8ea01bf3d5b87c97dfca7d2  plutosvg-$PLUTOSVG.tar.gz
 e9efcdd17f86287748793cf21d106e461fcad8d103a3e5a23632afe93828660d  rapidyaml-$RAPIDYAML-src.tgz
+12ce7a61fc9854d1d2a1ffe095f7b5fac19ddba095c259e6067a46500381b5a5  libusb-$LIBUSB.tar.bz2
 
 f924178e75e3293082481b25ed64d5e48a795b479dac3bd3c83d23070855df42  shaderc-$SHADERC.tar.gz
 971848a1cc639ce8dc244e778b17efe0f690e32ac398a75e31d1c67ad06d3e0a  shaderc-glslang-$SHADERC_GLSLANG.tar.gz
@@ -141,6 +143,7 @@ if ! shasum -sa 256 --check SHASUMS 2> /dev/null; then
 		-O "https://github.com/KDAB/KDDockWidgets/archive/v$KDDOCKWIDGETS/KDDockWidgets-$KDDOCKWIDGETS.tar.gz" \
 		-O "https://github.com/sammycage/plutovg/archive/v$PLUTOVG/plutovg-$PLUTOVG.tar.gz" \
 		-O "https://github.com/sammycage/plutosvg/archive/v$PLUTOSVG/plutosvg-$PLUTOSVG.tar.gz" \
+		-O "https://github.com/libusb/libusb/releases/download/v$LIBUSB/libusb-$LIBUSB.tar.bz2" \
 		-O "https://github.com/biojppm/rapidyaml/releases/download/v$RAPIDYAML/rapidyaml-$RAPIDYAML-src.tgz"
 fi
 
@@ -434,6 +437,27 @@ cmake "${CMAKE_COMMON[@]}" "$CMAKE_ARCH_UNIVERSAL" -DBUILD_SHARED_LIBS=ON -DPLUT
 make -C build "-j$NPROCS"
 make -C build install
 cd ..
+
+echo "Installing libusb..."
+rm -fr "libusb-$LIBUSB"
+tar xjf "libusb-$LIBUSB.tar.bz2"
+cd "libusb-$LIBUSB"
+mkdir build
+cd build
+CC="clang -arch x86_64" CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" \
+	../configure --prefix="$INSTALLDIR" --host=x86_64-apple-darwin --disable-option-checking --enable-shared --disable-static
+make "-j$NPROCS"
+cd ..
+mkdir build-arm64
+cd build-arm64
+CC="clang -arch arm64" CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" \
+	../configure --prefix="$INSTALLDIR" --host=aarch64-apple-darwin --disable-option-checking --enable-shared --disable-static
+make "-j$NPROCS"
+cd ..
+merge_binaries $(realpath build) $(realpath build-arm64)
+cd build
+make install
+cd ../..
 
 echo "Building RapidYAML..."
 rm -fr "rapidyaml-$RAPIDYAML-src"
