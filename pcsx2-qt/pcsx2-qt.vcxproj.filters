@@ -134,6 +134,9 @@
     <ClCompile Include="Settings\HddCreateQt.cpp">
       <Filter>Settings</Filter>
     </ClCompile>
+    <ClCompile Include="Settings\Python1SettingsWidget.cpp">
+      <Filter>Settings</Filter>
+    </ClCompile>
     <ClCompile Include="Settings\Python2SettingsWidget.cpp">
       <Filter>Settings</Filter>
     </ClCompile>
@@ -372,6 +375,9 @@
       <Filter>Settings</Filter>
     </QtMoc>
     <QtMoc Include="Settings\ControllerGlobalSettingsWidget.h">
+      <Filter>Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="Settings\Python1SettingsWidget.h">
       <Filter>Settings</Filter>
     </QtMoc>
     <QtMoc Include="Settings\GameSummaryWidget.h">
@@ -671,6 +677,9 @@
       <Filter>Settings</Filter>
     </QtUi>
     <QtUi Include="Settings\DEV9SettingsWidget.ui">
+      <Filter>Settings</Filter>
+    </QtUi>
+    <QtUi Include="Settings\Python1SettingsWidget.ui">
       <Filter>Settings</Filter>
     </QtUi>
     <QtUi Include="Settings\Python2SettingsWidget.ui">

@@ -114,6 +114,7 @@
     <ClCompile Include="Settings\GameCheatSettingsWidget.cpp" />
     <ClCompile Include="Settings\GamePatchSettingsWidget.cpp" />
     <ClCompile Include="Settings\MemoryCardConvertWorker.cpp" />
+    <ClCompile Include="Settings\Python1SettingsWidget.cpp" />
     <ClCompile Include="Settings\Python2SettingsWidget.cpp" />
     <ClCompile Include="SetupWizardDialog.cpp" />
     <ClCompile Include="Themes.cpp" />
@@ -278,6 +279,8 @@
     <QtMoc Include="Settings\ControllerBindingWidget.h" />
     <QtMoc Include="Settings\ControllerGlobalSettingsWidget.h" />
     <ClInclude Include="Settings\MemoryCardConvertWorker.h" />
+    <QtMoc Include="Settings\Python1SettingsWidget.h" />
+    <QtMoc Include="Settings\Python2SettingsWidget.h" />
     <QtMoc Include="Settings\OsdFontPickerDialog.h" />
     <QtMoc Include="Settings\Python2SettingsWidget.h" />
     <ClInclude Include="SettingWidgetBinder.h" />
@@ -361,6 +364,8 @@
     <QtUi Include="Settings\GamePatchDetailsWidget.ui" />
     <QtUi Include="Settings\GamePatchSettingsWidget.ui" />
     <QtUi Include="Settings\GameSummaryWidget.ui" />
+    <QtUi Include="Settings\Python1SettingsWidget.ui" />
+    <QtUi Include="Settings\Python2SettingsWidget.ui" />
     <QtUi Include="Settings\GraphicsAdvancedSettingsTab.ui" />
     <QtUi Include="Settings\GraphicsDisplaySettingsTab.ui" />
     <QtUi Include="Settings\GraphicsHardwareFixesSettingsTab.ui" />
