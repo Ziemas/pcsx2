@@ -94,6 +94,7 @@ void GSSetVSyncMode(GSVSyncMode mode, bool allow_present_throttle);
 void GSResetStats();
 
 GSRendererType GSGetCurrentRenderer();
+std::string GSGetDeviceName();
 bool GSIsHardwareRenderer();
 std::string GetDefaultAdapter();
 bool GSWantsExclusiveFullscreen();
