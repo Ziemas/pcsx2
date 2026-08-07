@@ -522,6 +522,41 @@
     <Build Solution="Release Clang AVX2|ARM64" Project="false" />
     <Build Solution="Release|ARM64" Project="false" />
   </Project>
+  <Project Path="tools/microvu_table_generator.vcxproj" Id="6f4e37c9-bd5a-4b65-90af-473c88162e81">
+    <BuildType Solution="Debug AVX2|ARM64" Project="Debug Clang" />
+    <BuildType Solution="Debug Clang AVX2|ARM64" Project="Debug Clang" />
+    <BuildType Solution="Debug|ARM64" Project="Debug Clang" />
+    <BuildType Solution="Devel AVX2|ARM64" Project="Devel Clang" />
+    <BuildType Solution="Devel Clang AVX2|ARM64" Project="Devel Clang" />
+    <BuildType Solution="Devel|ARM64" Project="Devel Clang" />
+    <BuildType Solution="Release AVX2|ARM64" Project="Release Clang" />
+    <BuildType Solution="Release Clang AVX2|ARM64" Project="Release Clang" />
+    <BuildType Solution="Release|ARM64" Project="Release Clang" />
+    <Build Solution="Debug AVX2|ARM64" Project="false" />
+    <Build Solution="Debug AVX2|x64" Project="false" />
+    <Build Solution="Debug Clang AVX2|ARM64" Project="false" />
+    <Build Solution="Debug Clang AVX2|x64" Project="false" />
+    <Build Solution="Debug Clang|ARM64" Project="false" />
+    <Build Solution="Debug Clang|x64" Project="false" />
+    <Build Solution="Debug|ARM64" Project="false" />
+    <Build Solution="Debug|x64" Project="false" />
+    <Build Solution="Devel AVX2|ARM64" Project="false" />
+    <Build Solution="Devel AVX2|x64" Project="false" />
+    <Build Solution="Devel Clang AVX2|ARM64" Project="false" />
+    <Build Solution="Devel Clang AVX2|x64" Project="false" />
+    <Build Solution="Devel Clang|ARM64" Project="false" />
+    <Build Solution="Devel Clang|x64" Project="false" />
+    <Build Solution="Devel|ARM64" Project="false" />
+    <Build Solution="Devel|x64" Project="false" />
+    <Build Solution="Release AVX2|ARM64" Project="false" />
+    <Build Solution="Release AVX2|x64" Project="false" />
+    <Build Solution="Release Clang AVX2|ARM64" Project="false" />
+    <Build Solution="Release Clang AVX2|x64" Project="false" />
+    <Build Solution="Release Clang|ARM64" Project="false" />
+    <Build Solution="Release Clang|x64" Project="false" />
+    <Build Solution="Release|ARM64" Project="false" />
+    <Build Solution="Release|x64" Project="false" />
+  </Project>
   <Project Path="updater/updater.vcxproj" Id="90bbdc04-cc44-4006-b893-06a4fea8ed47">
     <BuildType Solution="Debug AVX2|ARM64" Project="Debug Clang" />
     <BuildType Solution="Debug Clang AVX2|ARM64" Project="Debug Clang" />
