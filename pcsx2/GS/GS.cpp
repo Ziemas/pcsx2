@@ -220,12 +220,17 @@ static bool OpenGSDevice(GSRendererType renderer, bool clear_state_on_fail, bool
 		return false;
 	}
 
-	if (!g_gs_device->SetGPUTimingEnabled(true))
-		GSConfig.OsdShowGPU = false;
-	if (GSConfig.OsdShowGPUStats && !g_gs_device->SetGPUPipelineStatisticsEnabled(true))
+	if (g_gs_device)
+	{
+		if (!g_gs_device->SetGPUTimingEnabled(true))
+			GSConfig.OsdShowGPU = false;
+		if (GSConfig.OsdShowGPUStats && !g_gs_device->SetGPUPipelineStatisticsEnabled(true))
+			GSConfig.OsdShowGPUStats = false;
+	}
+	else
+	{
 		GSConfig.OsdShowGPUStats = false;
-
-	GSConfig.OsdShowGPU = g_gs_device && GSConfig.OsdShowGPU && g_gs_device->SetGPUTimingEnabled(true);
+	}
 
 	Console.WriteLn(Color_StrongGreen, "%s Graphics Driver Info:", GSDevice::RenderAPIToString(new_api));
 	if (g_gs_device)
