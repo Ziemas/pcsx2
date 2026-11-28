@@ -29,7 +29,7 @@ void ATA::HDD_FlushCache() //Can't when DRQ set
 {
 	if (!PreCmd())
 		return;
-	DevCon.WriteLn("DEV9: HDD_FlushCache");
+	//DevCon.WriteLn("DEV9: HDD_FlushCache");
 
 	if (!writeQueue.IsQueueEmpty() || vhdHddImage)
 	{
@@ -217,7 +217,7 @@ void ATA::HDD_Idle()
 {
 	if (!PreCmd())
 		return;
-	DevCon.WriteLn("DEV9: HDD_Idle");
+	//DevCon.WriteLn("DEV9: HDD_Idle");
 
 	long idleTime = 0; //in seconds
 	if (regNsector >= 1 && regNsector <= 240)
@@ -249,7 +249,7 @@ void ATA::HDD_Idle()
 		}
 	}
 
-	DevCon.WriteLn("DEV9: HDD_Idle for %is", idleTime);
+	//DevCon.WriteLn("DEV9: HDD_Idle for %is", idleTime);
 	PostCmdNoData();
 }
 
@@ -257,6 +257,6 @@ void ATA::HDD_IdleImmediate()
 {
 	if (!PreCmd())
 		return;
-	DevCon.WriteLn("DEV9: HDD_IdleImmediate");
+	//DevCon.WriteLn("DEV9: HDD_IdleImmediate");
 	PostCmdNoData();
 }

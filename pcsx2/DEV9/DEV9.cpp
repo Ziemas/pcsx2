@@ -497,10 +497,10 @@ u16 SpeedRead(u32 addr, int width)
 
 		case SPD_R_0e:
 			hard = 0x0002; // Have HDD module inserted
-			DevCon.WriteLn("DEV9: SPD_R_0e %dbit read %x", width, hard);
+			//DevCon.WriteLn("DEV9: SPD_R_0e %dbit read %x", width, hard);
 			return hard;
 		case SPD_R_XFR_CTRL:
-			DevCon.WriteLn("DEV9: SPD_R_XFR_CTRL %dbit read %x", width, dev9.xfr_ctrl);
+			//DevCon.WriteLn("DEV9: SPD_R_XFR_CTRL %dbit read %x", width, dev9.xfr_ctrl);
 			return dev9.xfr_ctrl;
 		case SPD_R_DBUF_STAT:
 		{
@@ -546,7 +546,7 @@ void SpeedWrite(u32 addr, u16 value, int width)
 			// DevCon.WriteLn("DEV9: SPD_R_20 %dbit write %x", wisth, value);
 			return;
 		case SPD_R_INTR_STAT:
-			Console.Error("DEV9: SPD_R_INTR_STAT %dbit write, WTF? %x", width, value);
+			//Console.Error("DEV9: SPD_R_INTR_STAT %dbit write, WTF? %x", width, value);
 			dev9.irqcause = value;
 			return;
 		case SPD_R_INTR_MASK: // 8bit writes affect whole reg
@@ -560,7 +560,7 @@ void SpeedWrite(u32 addr, u16 value, int width)
 			return;
 
 		case SPD_R_PIO_DIR:
-			DevCon.WriteLn("DEV9: SPD_R_PIO_DIR %dbit write %x", width, value);
+			//DevCon.WriteLn("DEV9: SPD_R_PIO_DIR %dbit write %x", width, value);
 
 			if ((value & 0xc0) != 0xc0)
 				return;
@@ -1068,7 +1068,7 @@ void DEV9readDMA8Mem(u32* pMem, int size)
 	if (!EmuConfig.DEV9.EthEnable && !EmuConfig.DEV9.HddEnable)
 		return;
 
-	DevCon.WriteLn("DEV9: *DEV9readDMA8Mem: size %x", size);
+	//DevCon.WriteLn("DEV9: *DEV9readDMA8Mem: size %x", size);
 
 	if (dev9.dma_ctrl & SPD_DMA_TO_SMAP)
 	{
@@ -1096,7 +1096,7 @@ void DEV9writeDMA8Mem(u32* pMem, int size)
 	if (!EmuConfig.DEV9.EthEnable && !EmuConfig.DEV9.HddEnable)
 		return;
 
-	DevCon.WriteLn("DEV9: *DEV9writeDMA8Mem: size %x", size);
+	//DevCon.WriteLn("DEV9: *DEV9writeDMA8Mem: size %x", size);
 
 	if (dev9.dma_ctrl & SPD_DMA_TO_SMAP)
 	{

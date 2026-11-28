@@ -6,7 +6,7 @@
 
 void ATA::HDD_SCE()
 {
-	DevCon.WriteLn("DEV9: HDD_SCE SONY-SPECIFIC SECURITY CONTROL COMMAND %x", regFeature);
+	//DevCon.WriteLn("DEV9: HDD_SCE SONY-SPECIFIC SECURITY CONTROL COMMAND %x", regFeature);
 
 	switch (regFeature)
 	{

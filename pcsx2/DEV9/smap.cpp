@@ -323,7 +323,7 @@ void emac3_write(u32 addr)
 			}
 			break;
 		default:
-			DevCon.WriteLn("DEV9: SMAP: emac3 write  %x=%x", addr, value);
+			//DevCon.WriteLn("DEV9: SMAP: emac3 write  %x=%x", addr, value);
 			break;
 	}
 	dev9Ru32(addr) = wswap(value);
@@ -498,7 +498,7 @@ u16 smap_read16(u32 addr)
 			DevCon.WriteLn("DEV9: SMAP_R_EMAC3_STA_CTRL_H 16bit read %x", dev9Ru16(addr));
 			return dev9Ru16(addr);
 		default:
-			DevCon.WriteLn("DEV9: SMAP : Unknown 16 bit read @ %X,v=%X", addr, dev9Ru16(addr));
+			//DevCon.WriteLn("DEV9: SMAP : Unknown 16 bit read @ %X,v=%X", addr, dev9Ru16(addr));
 			return dev9Ru16(addr);
 	}
 #endif
@@ -597,12 +597,12 @@ void smap_write8(u32 addr, u8 value)
 		case SMAP_R_BD_MODE:
 			if (value & SMAP_BD_SWAP)
 			{
-				DevCon.WriteLn("DEV9: SMAP_R_BD_MODE: Byteswapping enabled.");
+				//DevCon.WriteLn("DEV9: SMAP_R_BD_MODE: Byteswapping enabled.");
 				dev9.bd_swap = 1;
 			}
 			else
 			{
-				DevCon.WriteLn("DEV9: SMAP_R_BD_MODE: Byteswapping disabled.");
+				//DevCon.WriteLn("DEV9: SMAP_R_BD_MODE: Byteswapping disabled.");
 				dev9.bd_swap = 0;
 			}
 			return;
