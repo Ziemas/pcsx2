@@ -12,6 +12,7 @@
 #include <QtWidgets/QToolButton>
 #include <functional>
 #include <optional>
+#include <QProxyStyle>
 
 #include "Tools/InputRecording/InputRecordingViewer.h"
 #include "Settings/ControllerSettingsWindow.h"
@@ -40,6 +41,15 @@ namespace GameList
 }
 
 enum class CDVD_SourceType : uint8_t;
+
+class MenuBarStyle : public QProxyStyle
+{
+	Q_OBJECT
+
+public:
+    int styleHint(StyleHint hint, const QStyleOption* option = 0, const QWidget* widget = 0, QStyleHintReturn* returnData = 0) const;
+
+};
 
 class MainWindow final : public QMainWindow
 {
@@ -361,6 +371,8 @@ private:
 	bool m_is_temporarily_windowed = false;
 
 	QString m_last_fps_status;
+
+	MenuBarStyle m_menu_bar_style;
 
 #ifdef _WIN32
 	void* m_device_notification_handle = nullptr;

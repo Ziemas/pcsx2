@@ -185,6 +185,14 @@ void MainWindow::initialize()
 		setupMouseMoveHandler();
 }
 
+int MenuBarStyle::styleHint(StyleHint hint, const QStyleOption * option, const QWidget* widget, QStyleHintReturn* returnData) const
+{
+    if(hint == QStyle::SH_MenuBar_AltKeyNavigation)
+        return 0;
+
+    return QProxyStyle::styleHint(hint, option, widget, returnData);
+}
+
 // TODO: Figure out how to set this in the .ui file
 /// Marks the icons for all actions in the given menu as mask icons
 /// This means macOS's menubar renderer will ignore color values and use only the alpha in the image.
@@ -212,6 +220,7 @@ QWidget* MainWindow::getContentParent()
 
 void MainWindow::setupAdditionalUi()
 {
+	menuBar()->setStyle(&m_menu_bar_style);
 	makeIconsMasks(menuBar());
 	updateAdvancedSettingsVisibility();
 	setupStatusBarWidgets();
