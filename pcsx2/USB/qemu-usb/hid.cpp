@@ -450,9 +450,9 @@ static void hid_keyboard_event(HIDState* hs, InputEvent* evt)
 {
 	int scancodes[3];
 	InputKeyEvent* key = &evt->u.key;
-	const int count = qemu_input_key_value_to_scancode(&key->key,
-											 key->down,
-											 scancodes);
+
+	const int count = qemu_input_linux_to_scancode(key->code, key->down,
+												   scancodes);
 	if (hs->n + count > QUEUE_LENGTH)
 	{
 		//trace_hid_kbd_queue_full();

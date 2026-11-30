@@ -54,11 +54,7 @@ namespace usb_hid
 		float trackball_accum_x = 0.0f;
 		float trackball_accum_y = 0.0f;
 
-		std::map<u32, QKeyCode> keycode_mapping;
-
-		void SetKeycodeMapping();
-
-		void QueueKeyboardState(KeyValue keycode, bool pressed);
+		void QueueKeyboardState(unsigned int keycode, bool pressed);
 		void QueueMouseAxisState(InputPointerAxis axis, float delta);
 		void QueueTrackballAxisState(InputPointerAxis axis, float delta);
 		void QueueMouseButtonState(InputButton button, bool pressed);
@@ -394,156 +390,6 @@ namespace usb_hid
 		// 68 bytes
 	};
 
-	static constexpr const std::pair<QKeyCode, const char*> s_qkeycode_names[] = {
-		{Q_KEY_CODE_0, "0"},
-		{Q_KEY_CODE_1, "1"},
-		{Q_KEY_CODE_2, "2"},
-		{Q_KEY_CODE_3, "3"},
-		{Q_KEY_CODE_4, "4"},
-		{Q_KEY_CODE_5, "5"},
-		{Q_KEY_CODE_6, "6"},
-		{Q_KEY_CODE_7, "7"},
-		{Q_KEY_CODE_8, "8"},
-		{Q_KEY_CODE_9, "9"},
-		{Q_KEY_CODE_A, "A"},
-		{Q_KEY_CODE_AC_BACK, "ACBack"},
-		{Q_KEY_CODE_AC_BOOKMARKS, "ACBookmarks"},
-		{Q_KEY_CODE_AC_FORWARD, "ACForward"},
-		{Q_KEY_CODE_AC_HOME, "ACHome"},
-		{Q_KEY_CODE_AC_REFRESH, "ACRefresh"},
-		{Q_KEY_CODE_AGAIN, "Again"},
-		{Q_KEY_CODE_ALT, "Alt"},
-		{Q_KEY_CODE_ALT_R, "Alt_r"},
-		{Q_KEY_CODE_APOSTROPHE, "Apostrophe"},
-		{Q_KEY_CODE_ASTERISK, "Asterisk"},
-		{Q_KEY_CODE_AUDIOMUTE, "AudioMute"},
-		{Q_KEY_CODE_AUDIONEXT, "AudioNext"},
-		{Q_KEY_CODE_AUDIOPLAY, "AudioPlay"},
-		{Q_KEY_CODE_AUDIOPREV, "AudioPrev"},
-		{Q_KEY_CODE_AUDIOSTOP, "AudioStop"},
-		{Q_KEY_CODE_B, "B"},
-		{Q_KEY_CODE_BACKSLASH, "Backslash"},
-		{Q_KEY_CODE_BACKSPACE, "Backspace"},
-		{Q_KEY_CODE_BRACKET_LEFT, "BracketLeft"},
-		{Q_KEY_CODE_BRACKET_RIGHT, "BracketRight"},
-		{Q_KEY_CODE_C, "C"},
-		{Q_KEY_CODE_CALCULATOR, "Calculator"},
-		{Q_KEY_CODE_CAPS_LOCK, "Caps_lock"},
-		{Q_KEY_CODE_COMMA, "Comma"},
-		{Q_KEY_CODE_COMPOSE, "Compose"},
-		{Q_KEY_CODE_COMPUTER, "Computer"},
-		{Q_KEY_CODE_COPY, "Copy"},
-		{Q_KEY_CODE_CTRL, "Control"},
-		{Q_KEY_CODE_CTRL_R, "Control_r"},
-		{Q_KEY_CODE_CUT, "Cut"},
-		{Q_KEY_CODE_D, "D"},
-		{Q_KEY_CODE_DELETE, "Delete"},
-		{Q_KEY_CODE_DOT, "Period"},
-		{Q_KEY_CODE_DOWN, "Down"},
-		{Q_KEY_CODE_E, "E"},
-		{Q_KEY_CODE_END, "End"},
-		{Q_KEY_CODE_EQUAL, "Equal"},
-		{Q_KEY_CODE_ESC, "Escape"},
-		{Q_KEY_CODE_F, "F"},
-		{Q_KEY_CODE_F1, "F1"},
-		{Q_KEY_CODE_F10, "F10"},
-		{Q_KEY_CODE_F11, "F11"},
-		{Q_KEY_CODE_F12, "F12"},
-		{Q_KEY_CODE_F2, "F2"},
-		{Q_KEY_CODE_F3, "F3"},
-		{Q_KEY_CODE_F4, "F4"},
-		{Q_KEY_CODE_F5, "F5"},
-		{Q_KEY_CODE_F6, "F6"},
-		{Q_KEY_CODE_F7, "F7"},
-		{Q_KEY_CODE_F8, "F8"},
-		{Q_KEY_CODE_F9, "F9"},
-		{Q_KEY_CODE_FIND, "Find"},
-		{Q_KEY_CODE_FRONT, "Front"},
-		{Q_KEY_CODE_G, "G"},
-		{Q_KEY_CODE_GRAVE_ACCENT, "Agrave"},
-		{Q_KEY_CODE_H, "H"},
-		{Q_KEY_CODE_HELP, "Help"},
-		{Q_KEY_CODE_HENKAN, "Henkan"},
-		{Q_KEY_CODE_HIRAGANA, "Hiragana"},
-		{Q_KEY_CODE_HOME, "Home"},
-		{Q_KEY_CODE_I, "I"},
-		{Q_KEY_CODE_INSERT, "Insert"},
-		{Q_KEY_CODE_J, "J"},
-		{Q_KEY_CODE_K, "K"},
-		{Q_KEY_CODE_KATAKANAHIRAGANA, "KatakanaHiragana"},
-		{Q_KEY_CODE_KP_0, "Numpad0"},
-		{Q_KEY_CODE_KP_1, "Numpad1"},
-		{Q_KEY_CODE_KP_2, "Numpad2"},
-		{Q_KEY_CODE_KP_3, "Numpad3"},
-		{Q_KEY_CODE_KP_4, "Numpad4"},
-		{Q_KEY_CODE_KP_5, "Numpad5"},
-		{Q_KEY_CODE_KP_6, "Numpad6"},
-		{Q_KEY_CODE_KP_7, "Numpad7"},
-		{Q_KEY_CODE_KP_8, "Numpad8"},
-		{Q_KEY_CODE_KP_9, "Numpad9"},
-		{Q_KEY_CODE_KP_ADD, "NumpadPlus"},
-		{Q_KEY_CODE_KP_COMMA, "NumpadComma"},
-		{Q_KEY_CODE_KP_DECIMAL, "NumpadPeriod"},
-		{Q_KEY_CODE_KP_DIVIDE, "NumpadSlash"},
-		{Q_KEY_CODE_KP_ENTER, "NumpadReturn"},
-		{Q_KEY_CODE_KP_EQUALS, "NumpadEqual"},
-		{Q_KEY_CODE_KP_MULTIPLY, "NumpadAsterisk"},
-		{Q_KEY_CODE_KP_SUBTRACT, "NumpadMinus"},
-		{Q_KEY_CODE_L, "L"},
-		{Q_KEY_CODE_LEFT, "Left"},
-		{Q_KEY_CODE_LESS, "Less"},
-		{Q_KEY_CODE_LF, "Lf"},
-		{Q_KEY_CODE_M, "M"},
-		{Q_KEY_CODE_MAIL, "Mail"},
-		{Q_KEY_CODE_MEDIASELECT, "MediaSelect"},
-		{Q_KEY_CODE_MENU, "Menu"},
-		{Q_KEY_CODE_META_L, "Meta"},
-		{Q_KEY_CODE_META_R, "Meta"},
-		{Q_KEY_CODE_MINUS, "Minus"},
-		{Q_KEY_CODE_MUHENKAN, "Muhenkan"},
-		{Q_KEY_CODE_N, "N"},
-		{Q_KEY_CODE_NUM_LOCK, "Num_lock"},
-		{Q_KEY_CODE_O, "O"},
-		{Q_KEY_CODE_OPEN, "Open"},
-		{Q_KEY_CODE_P, "P"},
-		{Q_KEY_CODE_PASTE, "Paste"},
-		{Q_KEY_CODE_PAUSE, "Pause"},
-		{Q_KEY_CODE_PGDN, "PageDown"},
-		{Q_KEY_CODE_PGUP, "PageUp"},
-		{Q_KEY_CODE_POWER, "Power"},
-		{Q_KEY_CODE_PRINT, "Print"},
-		{Q_KEY_CODE_PROPS, "Props"},
-		{Q_KEY_CODE_Q, "Q"},
-		{Q_KEY_CODE_R, "R"},
-		{Q_KEY_CODE_RET, "Return"},
-		{Q_KEY_CODE_RIGHT, "Right"},
-		{Q_KEY_CODE_RO, "Ro"},
-		{Q_KEY_CODE_S, "S"},
-		{Q_KEY_CODE_SCROLL_LOCK, "Scroll_lock"},
-		{Q_KEY_CODE_SEMICOLON, "Semicolon"},
-		{Q_KEY_CODE_SHIFT, "Shift"},
-		{Q_KEY_CODE_SHIFT_R, "Shift_r"},
-		{Q_KEY_CODE_SLASH, "Slash"},
-		{Q_KEY_CODE_SLEEP, "Sleep"},
-		{Q_KEY_CODE_SPC, "Space"},
-		{Q_KEY_CODE_STOP, "Stop"},
-		{Q_KEY_CODE_SYSRQ, "Sysrq"},
-		{Q_KEY_CODE_T, "T"},
-		{Q_KEY_CODE_TAB, "Tab"},
-		{Q_KEY_CODE_U, "U"},
-		{Q_KEY_CODE_UNDO, "Undo"},
-		{Q_KEY_CODE_UP, "Up"},
-		{Q_KEY_CODE_V, "V"},
-		{Q_KEY_CODE_VOLUMEDOWN, "VolumeDown"},
-		{Q_KEY_CODE_VOLUMEUP, "VolumeUp"},
-		{Q_KEY_CODE_W, "W"},
-		{Q_KEY_CODE_WAKE, "Wake"},
-		{Q_KEY_CODE_X, "X"},
-		{Q_KEY_CODE_Y, "Y"},
-		{Q_KEY_CODE_YEN, "Yen"},
-		{Q_KEY_CODE_Z, "Z"},
-	};
-
 	static void usb_hid_changed(HIDState* hs)
 	{
 		UsbHIDState* us = USB_CONTAINER_OF(hs, UsbHIDState, hid);
@@ -784,26 +630,11 @@ namespace usb_hid
 		hid.ptr.eh_sync(&hid);
 	}
 
-	void UsbHIDState::SetKeycodeMapping()
-	{
-		for (const auto& [keycode, name] : s_qkeycode_names)
-		{
-			std::optional<u32> hkeycode(InputManager::ConvertHostKeyboardStringToCode(name));
-			if (!hkeycode.has_value())
-			{
-				DevCon.WriteLn("(UsbHIDState): Missing host mapping for QKey '%s'", name);
-				continue;
-			}
-
-			keycode_mapping.emplace(hkeycode.value(), keycode);
-		}
-	}
-
-	void UsbHIDState::QueueKeyboardState(KeyValue keycode, bool pressed)
+	void UsbHIDState::QueueKeyboardState(unsigned int keycode, bool pressed)
 	{
 		InputEvent evt;
 		evt.type = INPUT_EVENT_KIND_KEY;
-		evt.u.key.key = keycode;
+		evt.u.key.code = keycode;
 		evt.u.key.down = pressed;
 		hid.kbd.eh_entry(&hid, &evt);
 	}
@@ -835,8 +666,6 @@ namespace usb_hid
 
 		usb_hid_handle_reset(&s->dev);
 
-		s->SetKeycodeMapping();
-
 		return &s->dev;
 	fail:
 		usb_hid_unrealize(&s->dev);
@@ -846,15 +675,7 @@ namespace usb_hid
 	void HIDKbdDevice::SetBindingValue(USBDevice* dev, u32 bind, float value) const
 	{
 		UsbHIDState* s = USB_CONTAINER_OF(dev, UsbHIDState, dev);
-
-		//const auto it = s->keycode_mapping.find(bind);
-		//if (it == s->keycode_mapping.end())
-		//	return;
-
-		KeyValue kv;
-		kv.type = KEY_VALUE_KIND_QCODE;
-		kv.u.qcode = static_cast<QKeyCode>(bind);
-		s->QueueKeyboardState(kv, (value >= 0.5f));
+		s->QueueKeyboardState(bind, (value >= 0.5f));
 	}
 
 	const char* HIDKbdDevice::Name() const
