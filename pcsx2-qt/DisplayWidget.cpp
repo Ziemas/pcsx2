@@ -444,7 +444,11 @@ void DisplaySurface::handleKeyInputEvent(QEvent* event)
 			if (key_event->isAutoRepeat())
 				return;
 
+#ifdef __APPLE__
+			const u32 scancode = Common::ConvertScanCode(key_event->nativeVirtualKey());
+#else
 			const u32 scancode = Common::ConvertScanCode(key_event->nativeScanCode());
+#endif
 			const bool pressed = (key_event->type() == QEvent::KeyPress);
 
 			// If the window gets unfocused we should try to release all the held keys so that the game does not get confused
