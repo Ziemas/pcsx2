@@ -680,6 +680,14 @@ InputBindingKey InputManager::MakeHostKeyboardKey(u32 key_code)
 	return key;
 }
 
+InputBindingKey InputManager::MakeRawKeyboardKey(u32 scan_code)
+{
+	InputBindingKey key = {};
+	key.source_type = InputSourceType::KeyboardRaw;
+	key.data = scan_code;
+	return key;
+}
+
 InputBindingKey InputManager::MakePointerButtonKey(u32 index, u32 button_index)
 {
 	InputBindingKey key = {};
@@ -1321,9 +1329,13 @@ bool InputManager::PreprocessEvent(InputBindingKey key, float value, GenericInpu
 	// does imgui want the event?
 	if (key.source_type == InputSourceType::Keyboard)
 	{
+
 		if (ImGuiManager::ProcessHostKeyEvent(key, value))
 			return true;
 
+	}
+	if (key.source_type == InputSourceType::KeyboardRaw)
+	{
 		for (const KeyboardEventCallback& kbc : s_keyboard_event_callbacks)
 			kbc(key, value);
 	}

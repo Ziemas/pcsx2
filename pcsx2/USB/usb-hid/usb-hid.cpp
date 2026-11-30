@@ -847,13 +847,13 @@ namespace usb_hid
 	{
 		UsbHIDState* s = USB_CONTAINER_OF(dev, UsbHIDState, dev);
 
-		const auto it = s->keycode_mapping.find(bind);
-		if (it == s->keycode_mapping.end())
-			return;
+		//const auto it = s->keycode_mapping.find(bind);
+		//if (it == s->keycode_mapping.end())
+		//	return;
 
 		KeyValue kv;
 		kv.type = KEY_VALUE_KIND_QCODE;
-		kv.u.qcode = it->second;
+		kv.u.qcode = static_cast<QKeyCode>(bind);
 		s->QueueKeyboardState(kv, (value >= 0.5f));
 	}
 

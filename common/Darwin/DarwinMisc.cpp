@@ -215,6 +215,16 @@ void Common::DetachMousePositionCb()
 	mouseEventTap = nullptr;
 }
 
+#include "scancode_map_osx_to_linux.cpp.inc"
+u32 Common::ConvertScanCode(u32 code)
+{
+	if (code >= code_map_osx_to_linux.size()) {
+		return 0;
+	}
+
+	return code_map_osx_to_linux[code];
+}
+
 void Threading::Sleep(int ms)
 {
 	usleep(1000 * ms);

@@ -366,6 +366,12 @@ bool Common::PlaySoundAsync(const char* path)
 #endif
 }
 
+u32 Common::ConvertScanCode(u32 code)
+{
+	// XKB codes are linux evdev codes shifted by 8.
+	return code - 8;
+}
+
 void Threading::Sleep(int ms)
 {
 	usleep(1000 * ms);

@@ -118,6 +118,16 @@ bool Common::PlaySoundAsync(const char* path)
 	return PlaySoundW(wpath.c_str(), NULL, SND_ASYNC | SND_NODEFAULT);
 }
 
+#include "scancode_map_atset1_to_linux.cpp.inc"
+u32 Common::ConvertScanCode(u32 code)
+{
+	if (code >= code_map_atset1_to_linux.size()) {
+		return 0;
+	}
+
+	return code_map_atset1_to_linux[code];
+}
+
 void Threading::Sleep(int ms)
 {
 	::Sleep(ms);

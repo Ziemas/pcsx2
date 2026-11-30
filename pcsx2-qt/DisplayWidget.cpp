@@ -12,6 +12,7 @@
 
 #include "common/Assertions.h"
 #include "common/Console.h"
+#include "common/HostSys.h"
 
 #include <QtCore/QDebug>
 #include <QtCore/QTimer>
@@ -443,6 +444,9 @@ void DisplaySurface::handleKeyInputEvent(QEvent* event)
 			if (key_event->isAutoRepeat())
 				return;
 
+			const u32 scancode = Common::ConvertScanCode(key_event->nativeScanCode());
+			const bool pressed = (key_event->type() == QEvent::KeyPress);
+
 			// For some reason, Windows sends "fake" key events.
 			// Scenario: Press shift, press F1, release shift, release F1.
 			// Events: Shift=Pressed, F1=Pressed, Shift=Released, **F1=Pressed**, F1=Released.
@@ -453,7 +457,6 @@ void DisplaySurface::handleKeyInputEvent(QEvent* event)
 
 			const u32 key = QtUtils::KeyEventToCode(key_event);
 			const Qt::KeyboardModifiers modifiers = key_event->modifiers();
-			const bool pressed = (key_event->type() == QEvent::KeyPress);
 			const auto it = std::find(m_keys_pressed_with_modifiers.begin(), m_keys_pressed_with_modifiers.end(), key);
 			if (it != m_keys_pressed_with_modifiers.end())
 			{
@@ -467,8 +470,9 @@ void DisplaySurface::handleKeyInputEvent(QEvent* event)
 				m_keys_pressed_with_modifiers.push_back(key);
 			}
 
-			Host::RunOnCPUThread([key, pressed]() {
+			Host::RunOnCPUThread([key, scancode, pressed]() {
 				InputManager::InvokeEvents(InputManager::MakeHostKeyboardKey(key), static_cast<float>(pressed));
+				InputManager::InvokeEvents(InputManager::MakeRawKeyboardKey(scancode), static_cast<float>(pressed));
 			});
 
 			return;

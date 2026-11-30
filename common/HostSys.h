@@ -206,4 +206,5 @@ namespace Common
 	void SetMousePosition(int x, int y);
 	bool AttachMousePositionCb(std::function<void(int,int)> cb);
 	void DetachMousePositionCb();
+	u32 ConvertScanCode(u32 code);
 } // namespace Common

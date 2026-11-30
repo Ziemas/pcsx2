@@ -22,6 +22,7 @@ class SmallStringBase;
 enum class InputSourceType : u32
 {
 	Keyboard,
+	KeyboardRaw,
 	Pointer,
 	SDL,
 #ifdef _WIN32
@@ -203,6 +204,9 @@ namespace InputManager
 
 	/// Creates a key for a host-specific key code.
 	InputBindingKey MakeHostKeyboardKey(u32 key_code);
+
+	/// Create a key for a raw keyboard scancode for USB HID
+	InputBindingKey MakeRawKeyboardKey(u32 scan_code);
 
 	/// Creates a key for a host-specific button.
 	InputBindingKey MakePointerButtonKey(u32 index, u32 button_index);
