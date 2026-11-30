@@ -447,6 +447,25 @@ void DisplaySurface::handleKeyInputEvent(QEvent* event)
 			const u32 scancode = Common::ConvertScanCode(key_event->nativeScanCode());
 			const bool pressed = (key_event->type() == QEvent::KeyPress);
 
+			// If the window gets unfocused we should try to release all the held keys so that the game does not get confused
+			if (pressed)
+			{
+				m_keys_pressed.push_back(scancode);
+			}
+			else
+			{
+				const auto it = std::find(m_keys_pressed.begin(), m_keys_pressed.end(), scancode);
+
+				if (it != m_keys_pressed.end())
+				{
+					m_keys_pressed.erase(it);
+				}
+			}
+
+			Host::RunOnCPUThread([scancode, pressed]() {
+				InputManager::InvokeEvents(InputManager::MakeRawKeyboardKey(scancode), static_cast<float>(pressed));
+			});
+
 			// For some reason, Windows sends "fake" key events.
 			// Scenario: Press shift, press F1, release shift, release F1.
 			// Events: Shift=Pressed, F1=Pressed, Shift=Released, **F1=Pressed**, F1=Released.
@@ -470,9 +489,8 @@ void DisplaySurface::handleKeyInputEvent(QEvent* event)
 				m_keys_pressed_with_modifiers.push_back(key);
 			}
 
-			Host::RunOnCPUThread([key, scancode, pressed]() {
+			Host::RunOnCPUThread([key, pressed]() {
 				InputManager::InvokeEvents(InputManager::MakeHostKeyboardKey(key), static_cast<float>(pressed));
-				InputManager::InvokeEvents(InputManager::MakeRawKeyboardKey(scancode), static_cast<float>(pressed));
 			});
 
 			return;
@@ -742,6 +760,21 @@ bool DisplaySurface::eventFilter(QObject* object, QEvent* event)
 				w->window()->activateWindow();
 
 			return false;
+		case QEvent::FocusOut:
+		{
+			auto copy = m_keys_pressed;
+			m_keys_pressed.clear();
+
+			Host::RunOnCPUThread([copy]() {
+				for (auto k : copy)
+				{
+					InputManager::InvokeEvents(InputManager::MakeRawKeyboardKey(k), static_cast<float>(0));
+				}
+			});
+
+			return false;
+		}
+
 		default:
 			return false;
 	}
